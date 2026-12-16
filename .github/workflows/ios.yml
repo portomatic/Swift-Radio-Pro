@@ -21,7 +21,7 @@ jobs:
             xcode: '26.6'
           - runner: xcode-27
             xcode: '27.0'
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ (startsWith(matrix.runner, 'macos-') || startsWith(matrix.runner, 'xcode-')) && 'macarm-xcode-27' || matrix.runner }}
     steps:
       - uses: actions/checkout@v4
       - uses: maxim-lobanov/setup-xcode@v1
